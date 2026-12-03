@@ -19,8 +19,11 @@ d'un territoire, savoir quels secteurs et métiers elles recrutent, et suivre le
 Ouvrez `index.html` dans un navigateur, ou publiez le dépôt avec GitHub Pages
 (Settings → Pages → Deploy from a branch).
 
-Les 3 agences fournies au départ sont **fictives** (badge « exemple ») : modifiez-les ou supprimez-les
-(menu Données → Tout effacer), puis ajoutez vos vraies agences.
+Au premier lancement, la carte charge **26 agences d'intérim de Valence, Bourg-lès-Valence et Romans-sur-Isère**
+(`data/agences-valence-romans.js`, relevé du 03/12/2026 dans des annuaires publics et sur les sites des enseignes)
+et les localise automatiquement via la Géoplateforme IGN (Base Adresse Nationale).
+Les adresses sont **à vérifier** et les secteurs sont à compléter après échange avec chaque agence.
+Des exemples fictifs restent disponibles via Données → Charger les exemples fictifs.
 
 > Les données sont stockées dans le navigateur utilisé. Pensez à **exporter en JSON** régulièrement
 > pour les sauvegarder ou les transmettre à un·e collègue.
@@ -28,5 +31,6 @@ Les 3 agences fournies au départ sont **fictives** (badge « exemple ») : modi
 ## Sources utiles pour alimenter la carte
 - Prism'emploi, l'organisation professionnelle des agences d'emploi : https://www.prismemploi.eu
 - France Travail, les offres d'emploi en intérim par territoire : https://candidat.francetravail.fr/offres/emploi
+- API de géocodage de la Géoplateforme IGN : https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage
 - Politique d'usage de Nominatim (géocodage) : https://operations.osmfoundation.org/policies/nominatim/
 - Leaflet : https://leafletjs.com · Données cartographiques © contributeurs OpenStreetMap

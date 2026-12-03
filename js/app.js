@@ -27,7 +27,8 @@
     return null;
   };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(agences)); } catch (e) { toast("Sauvegarde locale impossible : pensez à exporter."); } };
-  agences = load() ?? (window.AGENCES_DEMO || []).map(a => ({...a}));
+  const firstVisit = load() === null;
+  agences = load() ?? (window.AGENCES_TERRITOIRE || window.AGENCES_DEMO || []).map(a => ({...a}));
   // Met à jour les exemples non modifiés vers la dernière version (sans toucher aux vraies agences).
   { const demos = new Map((window.AGENCES_DEMO || []).map(a => [a.id, a]));
     agences = agences.map(a => a.demo && demos.has(a.id) ? {...demos.get(a.id)} : a); }
@@ -163,17 +164,41 @@
     agences = agences.filter(a => a !== editing); save(); dlg.close(); render(); toast("Agence supprimée.");
   };
 
-  // Géocodage via Nominatim (OpenStreetMap), 1 requête par clic, conforme à la politique d'usage.
+  // Géocodage : Géoplateforme IGN (Base Adresse Nationale), puis Nominatim (OpenStreetMap) en secours.
+  const geocode = async adr => {
+    try {
+      const r = await fetch("https://data.geopf.fr/geocodage/search?limit=1&q=" + encodeURIComponent(adr));
+      const f = (await r.json()).features?.[0];
+      if (f && f.properties.score > 0.4) return { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], label: f.properties.label, fast: true };
+    } catch (e) {}
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=fr&accept-language=fr&q=" + encodeURIComponent(adr));
+    const j = await r.json();
+    return j.length ? { lat: +j[0].lat, lng: +j[0].lon, label: j[0].display_name } : null;
+  };
   $("#btnGeo").onclick = async () => {
     const adr = form.adresse.value.trim(); if (!adr) { $("#geoState").textContent = "Saisissez d'abord une adresse."; return; }
     $("#geoState").textContent = "Recherche…";
     try {
-      const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=fr&accept-language=fr&q=" + encodeURIComponent(adr));
-      const j = await r.json();
-      if (!j.length) { $("#geoState").textContent = "Adresse introuvable : placez l'agence sur la carte."; return; }
-      form.lat.value = (+j[0].lat).toFixed(5); form.lng.value = (+j[0].lon).toFixed(5);
-      $("#geoState").textContent = "Trouvé : " + j[0].display_name;
+      const g = await geocode(adr);
+      if (!g) { $("#geoState").textContent = "Adresse introuvable : placez l'agence sur la carte."; return; }
+      form.lat.value = g.lat.toFixed(5); form.lng.value = g.lng.toFixed(5);
+      $("#geoState").textContent = "Trouvé : " + g.label;
     } catch (err) { $("#geoState").textContent = "Service de localisation indisponible : placez l'agence sur la carte."; }
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let geocoding = false;
+  const geocodeAll = async () => {
+    if (geocoding) return; geocoding = true;
+    const todo = agences.filter(a => a.adresse && !isFinite(parseFloat(a.lat)));
+    let ok = 0, ko = 0;
+    for (const [i, a] of todo.entries()) {
+      toast(`Localisation ${i + 1}/${todo.length} : ${a.nom}`);
+      try { const g = await geocode(a.adresse); a._fast = !!(g && g.fast); if (g) { a.lat = +g.lat.toFixed(5); a.lng = +g.lng.toFixed(5); ok++; } else ko++; }
+      catch (e) { ko++; }
+      { const f = a._fast; delete a._fast; await sleep(f ? 150 : 1100); }
+    }
+    geocoding = false; save(); render(true);
+    toast(todo.length ? `${ok} agence(s) localisée(s)${ko ? `, ${ko} à placer à la main` : ""}.` : "Toutes les agences sont déjà localisées.");
   };
 
   let picking = false;
@@ -209,6 +234,12 @@
     const act = e.target.dataset.act; if (!act) return;
     if (act === "export-json") download(`agences-interim-${today()}.json`, JSON.stringify(agences, null, 2), "application/json");
     if (act === "export-csv") download(`agences-interim-${today()}.csv`, csv(), "text/csv;charset=utf-8");
+    if (act === "territoire") {
+      const have = new Set(agences.map(a => a.id)); let n = 0;
+      (window.AGENCES_TERRITOIRE || []).forEach(a => { if (!have.has(a.id)) { agences.push({...a}); n++; } });
+      save(); render(true); toast(`${n} agence(s) ajoutée(s).`); if (n) geocodeAll();
+    }
+    if (act === "geocode") geocodeAll();
     if (act === "demo") {
       const have = new Set(agences.map(a => a.id));
       (window.AGENCES_DEMO || []).forEach(a => { if (!have.has(a.id)) agences.push({...a}); });
@@ -241,4 +272,5 @@
   $("#btnAdd").onclick = () => openForm(null);
 
   render(true);
+  if (firstVisit && agences.some(a => a.adresse && !isFinite(parseFloat(a.lat)))) geocodeAll();
 }
