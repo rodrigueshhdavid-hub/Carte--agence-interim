@@ -1,2 +1,31 @@
 # Carte--agence-interim
-Cartographie interactive des agences d'intérim et de leurs secteurs de recrutement
+Cartographie interactive des agences d'intérim et de leurs secteurs de recrutement.
+
+Outil conçu pour un·e CIP (Conseiller·ère en Insertion Professionnelle) : repérer les agences
+d'un territoire, savoir quels secteurs et métiers elles recrutent, et suivre le partenariat.
+
+## Fonctionnalités
+- Carte OpenStreetMap (Leaflet 1.9.4, inclus dans `vendor/`) avec une épingle colorée par secteur principal.
+- Zone d'intervention de chaque agence (cercle en km).
+- Fiche agence : enseigne, adresse, secteurs, métiers fréquents, prérequis (permis, CACES…),
+  contact référent, statut du partenariat, date du dernier échange, notes CIP.
+- Recherche plein texte + filtres par secteur et par statut.
+- Localisation d'une adresse (Nominatim / OpenStreetMap) ou placement par clic sur la carte.
+- Sauvegarde automatique dans le navigateur (localStorage).
+- Export JSON (sauvegarde / partage), export CSV (ouvrable dans Excel), import JSON.
+
+## Utilisation
+Ouvrez `index.html` dans un navigateur, ou publiez le dépôt avec GitHub Pages
+(Settings → Pages → Deploy from a branch).
+
+Les 3 agences fournies au départ sont **fictives** (badge « exemple ») : modifiez-les ou supprimez-les
+(menu Données → Tout effacer), puis ajoutez vos vraies agences.
+
+> Les données sont stockées dans le navigateur utilisé. Pensez à **exporter en JSON** régulièrement
+> pour les sauvegarder ou les transmettre à un·e collègue.
+
+## Sources utiles pour alimenter la carte
+- Prism'emploi, l'organisation professionnelle des agences d'emploi : https://www.prismemploi.eu
+- France Travail, les offres d'emploi en intérim par territoire : https://candidat.francetravail.fr/offres/emploi
+- Politique d'usage de Nominatim (géocodage) : https://operations.osmfoundation.org/policies/nominatim/
+- Leaflet : https://leafletjs.com · Données cartographiques © contributeurs OpenStreetMap
