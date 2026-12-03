@@ -1,11 +1,12 @@
 # Carte--agence-interim
-Cartographie interactive des agences d'intérim et de leurs secteurs de recrutement.
+Cartographie interactive des agences d'intérim et de leurs secteurs de recrutement — bassin Valence – Romans-sur-Isère (Drôme).
 
 Outil conçu pour un·e CIP (Conseiller·ère en Insertion Professionnelle) : repérer les agences
 d'un territoire, savoir quels secteurs et métiers elles recrutent, et suivre le partenariat.
 
 ## Fonctionnalités
 - Carte OpenStreetMap (Leaflet 1.9.4, inclus dans `vendor/`) avec une épingle colorée par secteur principal.
+- Centrée sur Valence – Romans-sur-Isère, bouton ⌂ pour recentrer sur le territoire.
 - Zone d'intervention de chaque agence (cercle en km).
 - Fiche agence : enseigne, adresse, secteurs, métiers fréquents, prérequis (permis, CACES…),
   contact référent, statut du partenariat, date du dernier échange, notes CIP.

@@ -74,3 +74,4 @@ legend{font-size:13px;color:var(--muted);padding:0 4px}
 [hidden]{display:none!important}
 .hint button{background:#fff;color:#14181d;border-color:#fff}
 @media(max-width:800px){.legend{display:none}.stats{gap:12px}.stats b{font-size:18px}}
+.home-btn{min-height:34px;width:34px;padding:0;font-size:18px;line-height:1;background:#fff;color:#14181d;border:2px solid rgba(0,0,0,.2);border-radius:4px}

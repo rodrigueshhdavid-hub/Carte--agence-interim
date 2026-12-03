@@ -1,11 +1,12 @@
-// Données d'EXEMPLE fictives : noms, contacts et adresses inventés pour la démonstration.
+// Données d'EXEMPLE fictives, placées sur le bassin Valence – Romans-sur-Isère.
+// Noms, contacts et adresses sont inventés : ce ne sont PAS de vraies agences.
 // Remplacez-les par vos vraies agences (bouton « + Ajouter une agence » ou import JSON).
 window.AGENCES_DEMO = [
   {
     id: "demo-1", demo: true,
     nom: "Agence Démo Logistique", enseigne: "Exemple",
-    adresse: "Zone d'activités (exemple), Saint-Priest",
-    lat: 45.6960, lng: 4.9440, rayon: 20,
+    adresse: "Zone d'activités (exemple), Portes-lès-Valence",
+    lat: 44.8760, lng: 4.8770, rayon: 20,
     secteurs: ["Logistique", "Transport"],
     metiers: "Préparateur de commandes, cariste, agent de quai",
     statut: "Partenaire actif", contact: "Référent fictif", tel: "", email: "",
@@ -15,8 +16,8 @@ window.AGENCES_DEMO = [
   {
     id: "demo-2", demo: true,
     nom: "Agence Démo BTP", enseigne: "Exemple",
-    adresse: "Centre-ville (exemple), Villeurbanne",
-    lat: 45.7660, lng: 4.8800, rayon: 15,
+    adresse: "Centre-ville (exemple), Valence",
+    lat: 44.9330, lng: 4.8920, rayon: 15,
     secteurs: ["BTP"],
     metiers: "Manœuvre, maçon, coffreur-bancheur",
     statut: "À contacter", contact: "", tel: "", email: "",
@@ -25,13 +26,24 @@ window.AGENCES_DEMO = [
   },
   {
     id: "demo-3", demo: true,
+    nom: "Agence Démo Industrie & Agroalimentaire", enseigne: "Exemple",
+    adresse: "Centre-ville (exemple), Romans-sur-Isère",
+    lat: 45.0430, lng: 5.0510, rayon: 15,
+    secteurs: ["Industrie", "Agriculture / Agroalimentaire"],
+    metiers: "Opérateur de production, agent de conditionnement, piqueur (cuir)",
+    statut: "Contacté", contact: "", tel: "", email: "",
+    dernierContact: "", prerequis: "Travail en équipe, horaires postés",
+    notes: "Exemple : propose des sessions de recrutement collectives."
+  },
+  {
+    id: "demo-4", demo: true,
     nom: "Agence Démo Tertiaire & Santé", enseigne: "Exemple",
-    adresse: "Quartier gare (exemple), Lyon",
-    lat: 45.7600, lng: 4.8590, rayon: 10,
+    adresse: "Secteur gare (exemple), Bourg-lès-Valence",
+    lat: 44.9480, lng: 4.8940, rayon: 10,
     secteurs: ["Tertiaire", "Santé / Médico-social"],
     metiers: "Assistant administratif, agent d'accueil, ASH",
-    statut: "Contacté", contact: "", tel: "", email: "",
+    statut: "À contacter", contact: "", tel: "", email: "",
     dernierContact: "", prerequis: "Pack Office, vaccinations à jour (santé)",
-    notes: "Exemple : propose des sessions de recrutement collectives."
+    notes: ""
   }
 ];

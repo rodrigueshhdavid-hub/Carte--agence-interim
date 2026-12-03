@@ -28,9 +28,20 @@
   };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(agences)); } catch (e) { toast("Sauvegarde locale impossible : pensez à exporter."); } };
   agences = load() ?? (window.AGENCES_DEMO || []).map(a => ({...a}));
+  // Met à jour les exemples non modifiés vers la dernière version (sans toucher aux vraies agences).
+  { const demos = new Map((window.AGENCES_DEMO || []).map(a => [a.id, a]));
+    agences = agences.map(a => a.demo && demos.has(a.id) ? {...demos.get(a.id)} : a); }
 
   // ---------- Carte ----------
-  const map = L.map("map", { zoomControl: true }).setView([46.6, 2.4], 6);
+  // Territoire : bassin Valence – Romans-sur-Isère (Drôme)
+  const TERRITOIRE = L.latLngBounds([44.86, 4.80], [45.10, 5.12]);
+  const map = L.map("map", { zoomControl: true }).fitBounds(TERRITOIRE);
+  const Home = L.Control.extend({ options: { position: "topleft" }, onAdd() {
+    const b = L.DomUtil.create("button", "home-btn");
+    b.type = "button"; b.title = "Recentrer sur Valence – Romans"; b.setAttribute("aria-label", b.title); b.textContent = "⌂";
+    L.DomEvent.disableClickPropagation(b); b.onclick = () => map.fitBounds(TERRITOIRE); return b;
+  }});
+  new Home().addTo(map);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>'
