@@ -9,7 +9,8 @@ const INDEX = LISTE.map((c) => ({ nom: c[0], cp: c[1], lat: c[2], lon: c[3], dep
 const libelle = (c) => (c.cp ? `${c.nom} (${c.cp})` : c.nom);
 
 // Recherche par nom ou par code postal : « lyon », « 69003 », « villeurbanne 69100 ».
-function chercher(q, max = 8) {
+// « pres » (facultatif) : point de référence (domicile) pour classer d'abord les communes proches.
+function chercher(q, max = 8, pres = null) {
   const brut = String(q || '').trim();
   const cp = (brut.match(/\b\d{5}\b/) || [])[0];
   const debutCp = (brut.match(/^\d{2,5}$/) || [])[0];
@@ -23,7 +24,9 @@ function chercher(q, max = 8) {
     res.push(c);
   }
   // Priorité : nom exact, puis début de nom, puis ville entière (Paris/Lyon/Marseille).
+  const loin = (c) => (pres && pres.lat != null ? volOiseau(pres, c) : 0);
   res.sort((a, b) => (b.cle === texte) - (a.cle === texte) || (b.cle.startsWith(texte)) - (a.cle.startsWith(texte))
+    || (pres ? loin(a) - loin(b) : 0)
     || (a.cp === '') - (b.cp === '') || a.cle.length - b.cle.length || a.cp.localeCompare(b.cp));
   return res.slice(0, max).map((c) => ({ libelle: libelle(c), nom: c.nom, cp: c.cp, lat: c.lat, lon: c.lon }));
 }

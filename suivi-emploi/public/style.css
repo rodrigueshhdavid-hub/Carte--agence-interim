@@ -105,3 +105,39 @@ details summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
 .pastilles label.pastille { display: inline-block; margin: 0; font-weight: 500; }
 .barre-enregistrer { padding: .6rem 0 .4rem; }
 .barre-enregistrer .gros-bouton { padding: .85rem 1rem; font-size: 1.1rem; box-shadow: 0 -2px 10px rgba(0,0,0,.12); }
+
+/* Tableau des candidatures */
+.tableau-conteneur { overflow-x: auto; border: 1px solid var(--bord); border-radius: 12px; background: #fff; margin: .5rem 0; -webkit-overflow-scrolling: touch; }
+.tableau { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 900px; font-size: .95rem; }
+.tableau th, .tableau td { padding: .7rem .7rem; border-bottom: 1px solid var(--bord); text-align: left; vertical-align: top; white-space: nowrap; }
+.tableau thead th { background: var(--bleu-clair); position: sticky; top: 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .02em; }
+.tableau tbody th, .tableau thead th:first-child { position: sticky; left: 0; background: #fff; z-index: 1; border-right: 1px solid var(--bord); max-width: 9.5rem; white-space: normal; }
+.tableau thead th:first-child { background: var(--bleu-clair); z-index: 2; }
+.tableau tbody tr { cursor: pointer; }
+.tableau tbody tr:hover td { background: #f3f7fd; }
+.tableau tr.ligne-retard td, .tableau tr.ligne-retard th { background: var(--orange-clair); }
+.tableau td.notes { white-space: normal; min-width: 14rem; max-width: 22rem; color: var(--gris); }
+.tableau td.nombre { text-align: right; }
+.badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-weight: 700; font-size: .85rem; border: 2px solid; }
+.badge-gris { color: #444; border-color: #999; background: #f1f1f1; }
+.badge-bleu { color: var(--bleu); border-color: var(--bleu); background: var(--bleu-clair); }
+.badge-orange { color: var(--orange); border-color: var(--orange); background: var(--orange-clair); }
+.badge-violet { color: #5b2a86; border-color: #5b2a86; background: #f1e9f8; }
+.badge-rouge { color: var(--rouge); border-color: var(--rouge); background: var(--rouge-clair); }
+.badge-vert { color: var(--vert); border-color: var(--vert); background: var(--vert-clair); }
+a.lien-bouton { display: inline-block; text-decoration: none; }
+a.bouton.lien-bouton { padding: .7rem 1rem; border-radius: 10px; border: 2px solid var(--bleu); background: var(--bleu); color: #fff; font-weight: 600; }
+a.bouton.second.lien-bouton { background: #fff; color: var(--bleu); }
+.petit-bouton { padding: .3rem .7rem !important; font-size: .9rem !important; margin-left: .3rem; }
+input[type=file] { font-size: 1rem; margin: .4rem 0; }
+.barre-enregistrer { z-index: 4; }
+/* Bouton Enregistrer : en fin de formulaire (plus fiable qu'une barre collée en bas sur téléphone). */
+.barre-enregistrer { position: static; background: none; padding: 1rem 0 .5rem; }
+.barre-enregistrer .gros-bouton { box-shadow: none; padding: 1.1rem 1rem; font-size: 1.2rem; }
+/* Les champs ne doivent jamais dépasser la largeur de l'écran (les dates surtout). */
+.deux-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+input, select, textarea { min-width: 0; max-width: 100%; }
+input[type=date] { display: block; min-height: 3rem; }
+@media (max-width: 360px) { .deux-col { grid-template-columns: minmax(0, 1fr); } }
+.tableau td.texte-long { white-space: normal; min-width: 10rem; }
+.tableau tbody th { max-width: 8rem; }

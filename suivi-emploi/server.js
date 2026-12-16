@@ -17,10 +17,13 @@ function creerApp() {
 
   app.use('/api', require('./src/routes/acces'));
   app.use('/api', require('./src/routes/profil').router);
+  app.use('/api', require('./src/routes/candidatures').router);
 
   app.use('/api', (req, res) => res.status(404).json({ erreur: 'Introuvable.' }));
   app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
   app.use((err, req, res, next) => {
+    if (err.statut && err.statut < 500) return res.status(err.statut).json({ erreur: err.message });
+    if (err.type === 'entity.too.large') return res.status(413).json({ erreur: 'Fichier trop gros.' });
     console.error(err);
     res.status(500).json({ erreur: 'Un problème est survenu. Réessayez.' });
   });

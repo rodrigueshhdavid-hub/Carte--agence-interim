@@ -53,7 +53,7 @@ r.put('/profil', (req, res) => {
 });
 
 // Communes (pour taper sa ville)
-r.get('/communes', (req, res) => res.json(geo.chercher(req.query.q)));
+r.get('/communes', (req, res) => res.json(geo.chercher(req.query.q, 8, lireJson('profils', req.beneficiaireId).ville)));
 
 // Compétences
 const ETATS = ['acceptee', 'refusee'];
