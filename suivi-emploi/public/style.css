@@ -141,3 +141,26 @@ input[type=date] { display: block; min-height: 3rem; }
 @media (max-width: 360px) { .deux-col { grid-template-columns: minmax(0, 1fr); } }
 .tableau td.texte-long { white-space: normal; min-width: 10rem; }
 .tableau tbody th { max-width: 8rem; }
+
+/* Une offre que je vise */
+textarea.grand-texte { min-height: 14rem; font-size: 1rem; }
+h3 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
+.sous-titre { font-size: 1.1rem; font-weight: 500; color: var(--gris); }
+.carte-lien { display: block; text-decoration: none; color: inherit; }
+.carte-lien:hover { border-color: var(--bleu); }
+.niveau { border-width: 3px; }
+.niveau-ok { border-color: var(--vert); background: var(--vert-clair); }
+.niveau-attention { border-color: var(--orange); background: var(--orange-clair); }
+.niveau-info { border-color: var(--bleu); background: var(--bleu-clair); }
+.niveau-libelle { font-size: 1.7rem; font-weight: 800; margin: .1rem 0 .4rem; }
+.gros-chiffre { font-size: 2rem; font-weight: 800; margin: .2rem 0; }
+.liste-claire { list-style: none; padding: 0; margin: .4rem 0; }
+.liste-claire li { padding: .55rem 0; border-bottom: 1px solid var(--bord); }
+.liste-claire li:last-child { border-bottom: 0; }
+.puce { display: inline-block; width: 1.5rem; height: 1.5rem; border-radius: 50%; text-align: center; font-weight: 800; line-height: 1.5rem; color: #fff; margin-right: .2rem; }
+.puce-plus { background: var(--vert); } .puce-moins { background: var(--orange); } .puce-info { background: var(--bleu); }
+.mot-cle { display: inline-block; padding: .35rem .7rem; border: 2px solid var(--bord); border-radius: 999px; background: #fff; }
+.mot-cle.mot-ok { border-color: var(--vert); background: var(--vert-clair); color: var(--vert); font-weight: 600; }
+.mot-cle.mot-ok::before { content: "✓ "; }
+.extrait { font-style: italic; }
+.ligne-boutons .gros-bouton { flex: 1 1 100%; margin: .3rem 0; }

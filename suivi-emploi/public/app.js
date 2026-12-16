@@ -139,7 +139,7 @@ const RUBRIQUES = [
   { lien: '#/plan', icone: '✅', titre: 'Mon plan d’action' },
   { lien: '#/partage', icone: '🤝', titre: 'Partager avec mon conseiller' },
 ];
-const PRETS = new Set(['#/profil', '#/competences', '#/candidatures']); // rubriques terminées, remplies au fil des étapes
+const PRETS = new Set(['#/profil', '#/competences', '#/candidatures', '#/offre']); // rubriques terminées, remplies au fil des étapes
 
 ecrans.espace = () => {
   if (!exigerConnexion()) return;

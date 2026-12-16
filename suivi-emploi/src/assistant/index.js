@@ -27,4 +27,5 @@ module.exports = {
   nom: () => (moteur === regles ? 'regles' : 'ia'),
   suggestionsCompetences: avecRepli('suggestionsCompetences'),
   competencesTransversales: avecRepli('competencesTransversales'),
+  analyserOffre: avecRepli('analyserOffre'),
 };
