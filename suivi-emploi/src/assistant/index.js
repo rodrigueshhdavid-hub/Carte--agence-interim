@@ -28,4 +28,6 @@ module.exports = {
   suggestionsCompetences: avecRepli('suggestionsCompetences'),
   competencesTransversales: avecRepli('competencesTransversales'),
   analyserOffre: avecRepli('analyserOffre'),
+  genererCv: avecRepli('genererCv'),
+  genererLettre: avecRepli('genererLettre'),
 };

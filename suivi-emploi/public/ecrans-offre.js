@@ -153,6 +153,8 @@ async function ecranResultatOffre(id) {
 
     <div class="ligne-boutons pas-imprimer">
       <button class="gros-bouton" id="btn-ajout-cand">+ Ajouter à mes candidatures</button>
+      <a class="gros-bouton second" href="#/cv/${o.id}">Mon CV adapté à cette offre</a>
+      <a class="gros-bouton second" href="#/lettre/${o.id}">Ma lettre pour cette offre</a>
       <a class="gros-bouton second" href="#/offre/${o.id}/modifier">Modifier l’offre</a>
       <button class="bouton danger" id="btn-suppr-offre">Supprimer cette offre</button>
     </div>`);

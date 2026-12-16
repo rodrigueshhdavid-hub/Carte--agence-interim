@@ -164,3 +164,7 @@ h3 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
 .mot-cle.mot-ok::before { content: "✓ "; }
 .extrait { font-style: italic; }
 .ligne-boutons .gros-bouton { flex: 1 1 100%; margin: .3rem 0; }
+textarea.moyen-texte { min-height: 10rem; }
+textarea.petit-texte { min-height: 4rem; }
+textarea.grand-texte#l-corps { min-height: 26rem; line-height: 1.5; }
+.barre-enregistrer .gros-bouton + .gros-bouton { margin-top: .6rem; }
