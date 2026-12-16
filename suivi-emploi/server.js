@@ -16,6 +16,7 @@ function creerApp() {
   app.use(cookieParser());
 
   app.use('/api', require('./src/routes/acces'));
+  app.use('/api', require('./src/routes/profil').router);
 
   app.use('/api', (req, res) => res.status(404).json({ erreur: 'Introuvable.' }));
   app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));

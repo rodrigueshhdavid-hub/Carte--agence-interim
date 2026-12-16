@@ -139,7 +139,7 @@ const RUBRIQUES = [
   { lien: '#/plan', icone: '✅', titre: 'Mon plan d’action' },
   { lien: '#/partage', icone: '🤝', titre: 'Partager avec mon conseiller' },
 ];
-const PRETS = new Set([]); // rubriques terminées, remplies au fil des étapes
+const PRETS = new Set(['#/profil', '#/competences']); // rubriques terminées, remplies au fil des étapes
 
 ecrans.espace = () => {
   if (!exigerConnexion()) return;
@@ -197,12 +197,3 @@ async function routeur() {
   }
 }
 
-document.getElementById('btn-quitter').onclick = async () => {
-  await api('/deconnexion', { method: 'POST' });
-  await rafraichirSession();
-  message('Vous avez quitté votre espace.');
-  aller('#/');
-};
-
-window.addEventListener('hashchange', routeur);
-rafraichirSession().then(routeur);
