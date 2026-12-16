@@ -168,3 +168,41 @@ textarea.moyen-texte { min-height: 10rem; }
 textarea.petit-texte { min-height: 4rem; }
 textarea.grand-texte#l-corps { min-height: 26rem; line-height: 1.5; }
 .barre-enregistrer .gros-bouton + .gros-bouton { margin-top: .6rem; }
+
+/* Plan d'action */
+.progression-barre { height: 1.1rem; background: #e3e8ef; border-radius: 999px; overflow: hidden; margin: .4rem 0; }
+.progression-barre span { display: block; height: 100%; background: var(--vert); border-radius: 999px; }
+.largeur-0 { width: 0%; }
+.largeur-5 { width: 5%; }
+.largeur-10 { width: 10%; }
+.largeur-15 { width: 15%; }
+.largeur-20 { width: 20%; }
+.largeur-25 { width: 25%; }
+.largeur-30 { width: 30%; }
+.largeur-35 { width: 35%; }
+.largeur-40 { width: 40%; }
+.largeur-45 { width: 45%; }
+.largeur-50 { width: 50%; }
+.largeur-55 { width: 55%; }
+.largeur-60 { width: 60%; }
+.largeur-65 { width: 65%; }
+.largeur-70 { width: 70%; }
+.largeur-75 { width: 75%; }
+.largeur-80 { width: 80%; }
+.largeur-85 { width: 85%; }
+.largeur-90 { width: 90%; }
+.largeur-95 { width: 95%; }
+.largeur-100 { width: 100%; }
+.semaine-actuelle { border: 3px solid var(--bleu); }
+.semaine-passee { opacity: .85; }
+.semaine h2 { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.liste-actions { list-style: none; padding: 0; margin: 0; }
+.action { padding: .6rem 0; border-bottom: 1px solid var(--bord); }
+.action:last-child { border-bottom: 0; }
+.grosse-case { margin: .2rem 0; }
+.grosse-case input { width: 2rem; height: 2rem; }
+.titre-action { font-weight: 600; }
+.action-faite .titre-action { text-decoration: line-through; color: var(--gris); }
+.rappel { border: 3px solid var(--orange); background: var(--orange-clair); }
+.relance { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+a.alerte.carte-lien { color: inherit; display: block; }

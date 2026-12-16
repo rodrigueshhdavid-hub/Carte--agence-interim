@@ -89,4 +89,21 @@ CREATE TABLE IF NOT EXISTS suivis_conseiller (
 );
 `);
 
+// Plan d'action : date de début et propositions que la personne a supprimées (pour ne pas les reproposer).
+db.exec(`CREATE TABLE IF NOT EXISTS plans (
+  beneficiaire_id INTEGER PRIMARY KEY REFERENCES beneficiaires(id) ON DELETE CASCADE,
+  debut TEXT NOT NULL,
+  ignorees TEXT NOT NULL DEFAULT '[]'
+);`);
+
+// Petites mises à jour de structure (ajout de colonnes si elles manquent).
+function ajouterColonne(table, colonne, definition) {
+  const existe = db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === colonne);
+  if (!existe) db.exec(`ALTER TABLE ${table} ADD COLUMN ${colonne} ${definition}`);
+}
+ajouterColonne('actions', 'cle', 'TEXT');            // identifiant de la règle qui a proposé l'action
+ajouterColonne('actions', 'raison', 'TEXT');         // pourquoi l'action est proposée
+ajouterColonne('actions', 'fait_le', 'TEXT');
+ajouterColonne('actions', 'candidature_id', 'INTEGER');
+
 module.exports = db;

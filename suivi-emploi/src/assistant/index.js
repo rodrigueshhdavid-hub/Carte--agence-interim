@@ -30,4 +30,5 @@ module.exports = {
   analyserOffre: avecRepli('analyserOffre'),
   genererCv: avecRepli('genererCv'),
   genererLettre: avecRepli('genererLettre'),
+  proposerPlan: avecRepli('proposerPlan'),
 };

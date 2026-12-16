@@ -20,6 +20,7 @@ function creerApp() {
   app.use('/api', require('./src/routes/candidatures').router);
   app.use('/api', require('./src/routes/offres').router);
   app.use('/api', require('./src/routes/documents').router);
+  app.use('/api', require('./src/routes/plan').router);
 
   app.use('/api', (req, res) => res.status(404).json({ erreur: 'Introuvable.' }));
   app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));

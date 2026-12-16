@@ -139,12 +139,18 @@ const RUBRIQUES = [
   { lien: '#/plan', icone: '✅', titre: 'Mon plan d’action' },
   { lien: '#/partage', icone: '🤝', titre: 'Partager avec mon conseiller' },
 ];
-const PRETS = new Set(['#/profil', '#/competences', '#/candidatures', '#/offre', '#/cv', '#/lettre']); // rubriques terminées, remplies au fil des étapes
+const PRETS = new Set(['#/profil', '#/competences', '#/candidatures', '#/offre', '#/cv', '#/lettre', '#/plan']); // rubriques terminées, remplies au fil des étapes
 
-ecrans.espace = () => {
+ecrans.espace = async () => {
   if (!exigerConnexion()) return;
+  const r = await api('/rappels').catch(() => ({}));
+  const rappels = [];
+  if (r.relancesEnRetard) rappels.push(`⏰ <strong>${r.relancesEnRetard} relance${r.relancesEnRetard > 1 ? 's' : ''} à faire</strong> (la date est passée)`);
+  if (r.relancesBientot) rappels.push(`${r.relancesBientot} relance${r.relancesBientot > 1 ? 's' : ''} dans les 7 jours`);
+  if (r.actionsSemaine) rappels.push(`${r.actionsSemaine} action${r.actionsSemaine > 1 ? 's' : ''} de mon plan à faire cette semaine`);
   afficher(`
     <h1>Mon espace</h1>
+    ${rappels.length ? `<a class="alerte attention carte-lien" href="#/plan">🔔 ${rappels.join('<br>')}<br><span class="petit">Voir mon plan d’action →</span></a>` : ''}
     <p>Que voulez-vous faire ?</p>
     <div class="tuiles">
       ${RUBRIQUES.map((r) => `
