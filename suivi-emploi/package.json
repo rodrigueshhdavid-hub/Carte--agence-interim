@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "conseiller": "node scripts/creer-conseiller.js"
+    "test": "node --test test/*.test.js",
+    "conseiller": "node scripts/creer-conseiller.js",
+    "demo": "node scripts/demo.js",
+    "purger": "node scripts/purger.js"
   },
   "keywords": [],
   "author": "",

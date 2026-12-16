@@ -181,7 +181,7 @@ ecrans['vos-donnees'] = () => {
       <p><strong>Ce qu'on garde :</strong> ce que vous écrivez vous-même (métier, compétences, candidatures…). Votre nom n'est pas demandé.</p>
       <p><strong>Votre code :</strong> il est enregistré sous une forme brouillée. Même nous, nous ne pouvons pas le lire.</p>
       <p><strong>Qui voit vos données :</strong> vous seul, avec votre code. Votre conseiller peut les voir seulement si vous créez un lien de partage. Vous pouvez arrêter ce partage à tout moment.</p>
-      <p><strong>Effacer :</strong> le bouton « Effacer mon espace » supprime tout, définitivement.</p>
+      <p><strong>Effacer :</strong> le bouton « Effacer mon espace » supprime tout, définitivement. Un espace qui n'est pas utilisé pendant 12 mois est effacé automatiquement.</p>
     </div>`);
 };
 
