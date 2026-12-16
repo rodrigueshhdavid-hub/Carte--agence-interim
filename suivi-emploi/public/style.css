@@ -206,3 +206,14 @@ textarea.grand-texte#l-corps { min-height: 26rem; line-height: 1.5; }
 .rappel { border: 3px solid var(--orange); background: var(--orange-clair); }
 .relance { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
 a.alerte.carte-lien { color: inherit; display: block; }
+
+/* Partage et espace conseiller */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; }
+.chiffres .carte { margin: 0; }
+.tableau.tableau-moyen { min-width: 720px; }
+.tableau tbody tr.lecture { cursor: default; }
+.reference { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.2rem; letter-spacing: .15rem; }
+input[readonly] { background: var(--bleu-clair); font-size: .95rem; }
+.chiffres .carte { padding: .7rem .8rem; line-height: 1.3; }
+.chiffres .gros-chiffre { font-size: 1.7rem; margin: 0; }
+@media (max-width: 480px) { .chiffres { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

@@ -48,6 +48,7 @@ const ecrans = {};
 
 ecrans.accueil = () => {
   if (session.connecte && session.type === 'beneficiaire') return aller('#/espace');
+  if (session.connecte && session.type === 'conseiller') return aller('#/conseiller');
   afficher(`
     <div class="colonne-etroite">
       <h1>Bienvenue</h1>
@@ -59,6 +60,7 @@ ecrans.accueil = () => {
         Un code secret de 6 caractères vous suffit pour revenir.
       </div>
       <p class="petit"><a href="#/vos-donnees">Vos données : où elles sont et qui les voit</a></p>
+      <p class="petit"><a href="#/conseiller">Je suis conseiller ou conseillère</a></p>
     </div>`);
 };
 
@@ -139,7 +141,7 @@ const RUBRIQUES = [
   { lien: '#/plan', icone: '✅', titre: 'Mon plan d’action' },
   { lien: '#/partage', icone: '🤝', titre: 'Partager avec mon conseiller' },
 ];
-const PRETS = new Set(['#/profil', '#/competences', '#/candidatures', '#/offre', '#/cv', '#/lettre', '#/plan']); // rubriques terminées, remplies au fil des étapes
+const PRETS = new Set(['#/profil', '#/competences', '#/candidatures', '#/offre', '#/cv', '#/lettre', '#/plan', '#/partage']); // rubriques terminées, remplies au fil des étapes
 
 ecrans.espace = async () => {
   if (!exigerConnexion()) return;
@@ -198,7 +200,7 @@ async function routeur() {
   const nom = (location.hash.replace(/^#\/?/, '').split('/')[0]) || 'accueil';
   const ecran = ecrans[nom] || ecrans.introuvable;
   try { await ecran(); } catch (err) {
-    if (err.statut === 401) { await rafraichirSession(); return aller('#/entrer'); }
+    if (err.statut === 401) { await rafraichirSession(); return aller(['conseiller', 'suivi', 'lien'].includes(nom) ? '#/conseiller' : '#/entrer'); }
     afficher(`<div class="alerte erreur">${echapper(err.message)}</div>`);
   }
 }

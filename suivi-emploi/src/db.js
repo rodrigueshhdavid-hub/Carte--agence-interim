@@ -105,5 +105,8 @@ ajouterColonne('actions', 'cle', 'TEXT');            // identifiant de la règle
 ajouterColonne('actions', 'raison', 'TEXT');         // pourquoi l'action est proposée
 ajouterColonne('actions', 'fait_le', 'TEXT');
 ajouterColonne('actions', 'candidature_id', 'INTEGER');
+ajouterColonne('partages', 'reference', 'TEXT');      // référence courte, non secrète, vue par le conseiller
+ajouterColonne('partages', 'conseiller_id', 'INTEGER'); // conseiller qui a ouvert le lien (un seul)
+ajouterColonne('partages', 'ouvert_le', 'TEXT');
 
 module.exports = db;
