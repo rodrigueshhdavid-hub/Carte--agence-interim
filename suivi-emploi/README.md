@@ -29,6 +29,17 @@ Ce que l'application **ne fait pas**, volontairement :
 
 ## 1. Lancer l'application sur un ordinateur
 
+### Sous Windows, le plus simple : le double-clic
+
+Double-cliquez sur **`Lancer-Mon-suivi-emploi.bat`**.
+- La première fois, il installe ce qu'il faut (1 à 2 minutes), puis il ouvre le navigateur sur l'application.
+- Si Node.js manque, il ouvre la page de téléchargement de Node.js.
+- Si un dossier `node` contenant `node.exe` est placé à côté du fichier, il l'utilise : rien n'est alors à installer sur l'ordinateur.
+
+Pour un exemple déjà rempli de données fictives : `Espace-de-demonstration.bat`.
+
+### Avec les commandes (Windows, Mac ou Linux)
+
 Il faut **Node.js** en version 20 ou plus récente. L'application a été testée avec la version 22. Les versions conseillées sont les versions « LTS » : https://nodejs.org/fr/download
 
 1. Ouvrez un terminal dans le dossier `suivi-emploi`.
