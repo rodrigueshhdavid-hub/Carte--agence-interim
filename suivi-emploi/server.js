@@ -40,7 +40,16 @@ if (require.main === module) {
   const hote = process.env.IP || process.env.HOST || undefined;
   // Express 5 appelle cette fonction aussi en cas d'erreur (avec l'erreur en paramètre).
   creerApp().listen(port, hote, (e) => {
-    if (!e) return console.log(`Application lancée : http://localhost:${port}`);
+    if (!e) {
+      console.log(`Application lancée : http://localhost:${port}`);
+      // Sur un ordinateur : l'adresse à taper sur une tablette ou un téléphone du même Wi-Fi.
+      if (!hote && process.env.NODE_ENV !== 'production') {
+        const adresses = Object.values(require('os').networkInterfaces()).flat()
+          .filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => `http://${i.address}:${port}`);
+        if (adresses.length) console.log(`Sur une tablette ou un téléphone connecté au même Wi-Fi : ${adresses.join('  ou  ')}`);
+      }
+      return;
+    }
     if (e.code === 'EADDRINUSE') {
       console.error(`L'application est déjà ouverte (le port ${port} est occupé). Utilisez la fenêtre déjà ouverte, ou fermez-la puis relancez.`);
       process.exit(1);

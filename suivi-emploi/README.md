@@ -38,6 +38,15 @@ Double-cliquez sur **`Lancer-Mon-suivi-emploi.bat`**.
 
 Pour un exemple déjà rempli de données fictives : `Espace-de-demonstration.bat`.
 
+### Sur une tablette ou un téléphone, avec le même Wi-Fi
+
+Au lancement, la fenêtre affiche une ligne « Sur une tablette ou un téléphone connecté au même Wi-Fi : http://192.168.x.x:3000 ».
+1. Tapez cette adresse dans Chrome sur la tablette.
+2. Si le pare-feu Windows pose la question, autorisez les **réseaux privés**.
+3. Dans Chrome, menu ⋮ puis « Ajouter à l'écran d'accueil » : l'application a sa propre icône.
+
+L'ordinateur doit rester allumé. Faites-le seulement sur le Wi-Fi de la maison ou du bureau, jamais sur un Wi-Fi public.
+
 ### Avec les commandes (Windows, Mac ou Linux)
 
 Il faut **Node.js** en version 20 ou plus récente. L'application a été testée avec la version 22. Les versions conseillées sont les versions « LTS » : https://nodejs.org/fr/download

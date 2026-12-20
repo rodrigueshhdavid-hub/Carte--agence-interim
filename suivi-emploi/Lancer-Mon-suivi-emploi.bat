@@ -22,6 +22,8 @@ echo    Le navigateur va s'ouvrir sur http://localhost:3000
 echo.
 echo    Laissez cette fenêtre ouverte pendant que vous l'utilisez.
 echo    Pour arrêter l'application : fermez cette fenêtre.
+echo.
+echo    Pour la tablette : regardez la ligne « Sur une tablette... » ci-dessous.
 echo  ==============================================================
 echo.
 start "" /min cmd /c "timeout /t 2 /nobreak >nul && start http://localhost:3000"
